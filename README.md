@@ -1,73 +1,145 @@
-# React + TypeScript + Vite
+# Sagnus Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Frontend do Sagnus ERP** — _Sistema de Arquitetura e Gestão de Núcleos Unificados de Software_.
 
-Currently, two official plugins are available:
+Este projeto representa o novo frontend web do Sagnus, desenvolvido com foco em:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+*   Arquitetura moderna
+*   Separação clara de responsabilidades
+*   Escalabilidade para um ERP de médio/grande porte
+*   Substituição progressiva de interfaces legadas (ex.: Oracle Forms)
 
-## React Compiler
+## 🎯 Objetivo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Construir uma aplicação frontend moderna para o Sagnus ERP, começando pelo módulo ADM/Login, com uma base técnica sólida que permita:
 
-## Expanding the ESLint configuration
+*   Evolução incremental
+*   Fácil manutenção
+*   Futura extração para monorepo
+*   Integração limpa com APIs REST / OpenAPI (e futuramente GraphQL)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧱 Stack Tecnológica
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Core
+*   **React + TypeScript**
+*   **Vite** (bundler e dev server)
+*   **pnpm** (gerenciador de pacotes)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### UI / Estilo
+*   **Tailwind CSS v4**
+*   **shadcn/ui** (Design System baseado em componentes)
+*   Tokens de tema via CSS variables (`globals.css`)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Navegação
+*   **TanStack Router** (v1.156)
+
+### Estado e Integração (próximos sprints)
+*   **Zustand** (auth store)
+*   **Axios** (client HTTP + interceptors)
+*   **Zod** (validação de formulários)
+
+## 📁 Estrutura de Pastas
+
+```text
+src/
+├─ app/                    # Camada de aplicação (bootstrap, router, shell)
+│  ├─ App.tsx
+│  ├─ routes/
+│  │  └─ router.tsx
+│  └─ shell/
+│     └─ AppShell.tsx
+│
+├─ features/               # Features isoladas por domínio
+│  ├─ auth/
+│  │  └─ pages/
+│  │     └─ LoginPage.tsx
+│  └─ adm/
+│     └─ pages/
+│        └─ AdmHomePage.tsx
+│
+├─ shared/                 # Código transversal e reutilizável
+│  ├─ components/
+│  │  └─ ui/               # Componentes shadcn/ui
+│  ├─ lib/                 # Utilitários (cn, helpers, etc.)
+│  ├─ hooks/
+│  └─ styles/
+│     └─ globals.css       # Tailwind v4 + tokens de tema
+│
+└─ main.tsx                # Entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎨 Estilo e Design System
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+*   O projeto utiliza **Tailwind CSS v4**
+*   O arquivo `src/shared/styles/globals.css` é a fonte da verdade do tema
+*   Tokens de cor e raio são definidos via CSS variables (padrão shadcn)
+*   Componentes UI são gerados e gerenciados via `shadcn/ui`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Exemplo de import de componente:**
+```tsx
+import { Button } from "@/shared/components/ui/button";
 ```
+
+## 🧭 Rotas (atual)
+
+| Rota | Descrição |
+| :--- | :--- |
+| `/` | Redireciona para `/login` |
+| `/login` | Tela de login (stub – Sprint 0) |
+| `/adm` | Área administrativa (stub) |
+
+*Guards de autenticação serão adicionados nos próximos sprints.*
+
+## ▶️ Como rodar o projeto
+
+### Pré-requisitos
+*   Node.js 20+ (ou 18+ LTS)
+*   pnpm habilitado
+
+### Instalação
+```bash
+pnpm install
+```
+
+### Executar em desenvolvimento
+```bash
+pnpm dev
+```
+
+Acesse: [http://localhost:5173](http://localhost:5173)
+
+## 🧪 Estado atual do projeto
+
+**Sprint 0 — Bootstrap (concluído)**
+*   [x] Vite + React + TypeScript
+*   [x] Tailwind CSS v4
+*   [x] shadcn/ui configurado
+*   [x] Router + AppShell
+*   [x] Estrutura base de features
+
+### Próximos passos
+*   [ ] **Sprint 0.5** — Axios + interceptors
+*   [ ] **Sprint 0.6** — Auth store (Zustand)
+*   [ ] **Sprint 0.7** — Login com validação (Zod)
+*   [ ] **Sprint 0.8** — Guard de rotas (/adm)
+*   [ ] **Sprint 0.9** — Stub de contracts (OpenAPI-first)
+
+## 🏗️ Evolução futura
+
+Este projeto ainda não é um monorepo, por decisão intencional.
+
+Após estabilização do Login e do módulo ADM, o frontend será promovido para uma estrutura de monorepo, com separação em:
+*   `apps/sagnus-web`
+*   `packages/ui`
+*   `packages/contracts`
+*   `packages/core`
+
+## 📌 Observações Arquiteturais
+*   Evita-se acoplamento direto entre features
+*   Tudo que é transversal fica em `shared/`
+*   Imports usam alias `@/` (configurado via TS + Vite)
+*   Decisões arquiteturais são versionadas via ADRs no repositório principal
+
+## 📝 Licença
+
+Projeto privado — uso restrito ao ecossistema Sagnus ERP.
