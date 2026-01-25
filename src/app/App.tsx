@@ -1,6 +1,13 @@
-import { RouterProvider } from "@tanstack/react-router";
-import { router } from "./routes/router";
+import { useEffect } from 'react';
+import { useAuthStore } from '@/features/auth/store/auth.store';
+import { Outlet } from '@tanstack/react-router';
 
 export function App() {
-  return <RouterProvider router={router} />;
+  const restoreSession = useAuthStore((s) => s.restoreSession);
+
+  useEffect(() => {
+    restoreSession();
+  }, [restoreSession]);
+
+  return <Outlet />;
 }

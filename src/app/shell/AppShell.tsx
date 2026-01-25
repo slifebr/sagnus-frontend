@@ -1,24 +1,16 @@
-import { Link, Outlet } from "@tanstack/react-router";
+// src/app/shell/AppShell.tsx
+import { Outlet } from "@tanstack/react-router";
 
 export function AppShell() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <div className="font-semibold">Sagnus ERP</div>
-
-          <nav className="flex gap-4 text-sm">
-            <Link to="/login" className="opacity-80 hover:opacity-100">
-              Login
-            </Link>
-            <Link to="/adm" className="opacity-80 hover:opacity-100">
-              ADM
-            </Link>
-          </nav>
-        </div>
+    <div className="min-h-screen flex flex-col">
+      {/* Header global */}
+      <header className="h-14 border-b flex items-center px-4">
+        <span className="font-semibold">Sagnus ERP</span>
       </header>
 
-      <main className="mx-auto max-w-6xl p-4">
+      {/* Corpo principal */}
+      <main className="flex-1 p-4">
         <Outlet />
       </main>
     </div>

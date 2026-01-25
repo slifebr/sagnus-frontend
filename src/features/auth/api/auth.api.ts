@@ -1,8 +1,27 @@
-import { http } from '@/app/providers/http';
+import { http } from '@/app/providers/http' // Ajuste: path correto para o provider
+import { API_ENDPOINTS } from '@/shared/lib/http/endpoints'
+import type { User } from '../store/auth.types'
 
-export type LoginRequest = { username: string; password: string };
-export type LoginResponse = { accessToken: string; user: { id: string; name: string } };
+export interface LoginRequest {
+  email: string
+  password: string
+}
 
-export async function login(req: LoginRequest): Promise<LoginResponse> {
-  return http.post<LoginResponse>('/auth/login', req);
+export interface LoginResponse {
+  token: string
+  user: User
+}
+
+export const authApi = {
+  login: async (credentials: LoginRequest) => {
+    return http.post<LoginResponse>(API_ENDPOINTS.AUTH.LOGIN, credentials)
+  },
+
+  logout: async () => {
+    return http.post<void>(API_ENDPOINTS.AUTH.LOGOUT)
+  },
+
+  refreshToken: async () => {
+    return http.post<{ token: string }>(API_ENDPOINTS.AUTH.REFRESH)
+  }
 }
